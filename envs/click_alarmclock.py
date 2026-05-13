@@ -38,9 +38,16 @@ class click_alarmclock(Base_Task):
         )
         self.add_prohibit_area(self.alarm, padding=0.05)
         self.check_arm_function = self.is_left_gripper_close if self.alarm.get_pose().p[0] < 0 else self.is_right_gripper_close
+        
+        # Determine which arm to use based on alarm clock's position
+        arm_tag = ArmTag("right" if self.alarm.get_pose().p[0] > 0 else "left")
+        self.info["info"] = {
+            "{A}": f"046_alarm-clock/base{self.alarmclock_id}",
+            "{a}": str(arm_tag),
+        }
 
     def play_once(self):
-        # Determine which arm to use based on alarm clock's position (right if positive x, left otherwise)
+        # Determine which arm to use based on alarm clock's position
         arm_tag = ArmTag("right" if self.alarm.get_pose().p[0] > 0 else "left")
     
         # Move the gripper above the top center of the alarm clock and close the gripper to simulate a click

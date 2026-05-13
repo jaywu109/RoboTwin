@@ -88,6 +88,20 @@ class place_bread_basket(Base_Task):
             self.add_prohibit_area(self.bread[i], padding=0.03)
 
         self.add_prohibit_area(self.breadbasket, padding=0.05)
+        
+        # Determine which arms are used
+        if (len(self.bread) <= 1 or (self.bread[0].get_pose().p[0] * self.bread[1].get_pose().p[0]) > 0):
+            arm_info = "left" if self.bread[0].get_pose().p[0] < 0 else "right"
+        else:
+            arm_info = "dual"
+            
+        self.info["info"] = {
+            "{A}": f"076_breadbasket/base{self.basket_id}",
+            "{B}": f"075_bread/base{self.bread_id[0]}",
+            "{a}": arm_info,
+        }
+        if len(self.bread) == 2:
+            self.info["info"]["{C}"] = f"075_bread/base{self.bread_id[1]}"
 
     def play_once(self):
 

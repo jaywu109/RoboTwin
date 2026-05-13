@@ -37,6 +37,12 @@ class rotate_qrcode(Base_Task):
 
         self.add_prohibit_area(self.qrcode, padding=0.12)
         # Define target placement position based on arm tag (left or right side of table)
+        arm_tag = ArmTag("left" if self.qrcode.get_pose().p[0] < 0 else "right")
+        self.info["info"] = {
+            "{A}": f"070_paymentsign/base{self.model_id}",
+            "{a}": str(arm_tag),
+        }
+        
         target_x = -0.2 if self.qrcode.get_pose().p[0] < 0 else 0.2
         self.target_pose = [target_x, -0.15, 0.74 + self.table_z_bias, 1, 0, 0, 0]
 

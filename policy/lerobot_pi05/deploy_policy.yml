@@ -1,0 +1,12 @@
+# Basic experiment configuration
+policy_name: null
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: 0
+instruction_type: unseen
+
+# Add Parameters You Need
+# Since we load via LeRobot, the pretrained_path is key
+pretrained_path: null
+pi0_step: 50

@@ -29,8 +29,8 @@ data_type:
   qpos: true
   mesh_segmentation: false
   actor_segmentation: false
-pcd_down_sample_num: 1024
-pcd_crop: true
+pcd_down_sample_num: 0
+pcd_crop: false
 save_path: ./data
 clear_cache_freq: 5
 collect_data: true

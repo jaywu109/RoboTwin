@@ -80,6 +80,15 @@ class put_object_cabinet(Base_Task):
         self.add_prohibit_area(self.object, padding=0.01)
         self.add_prohibit_area(self.cabinet, padding=0.01)
         self.prohibited_area.append([-0.15, -0.3, 0.15, 0.3])
+        
+        # Determine which arm to use based on object position
+        arm_tag = ArmTag("right" if self.object.get_pose().p[0] > 0 else "left")
+        self.info["info"] = {
+            "{A}": f"{self.selected_modelname}/base{self.selected_model_id}",
+            "{B}": f"036_cabinet/base{0}",
+            "{a}": str(arm_tag),
+            "{b}": str(arm_tag.opposite),
+        }
 
     def play_once(self):
         arm_tag = ArmTag("right" if self.object.get_pose().p[0] > 0 else "left")

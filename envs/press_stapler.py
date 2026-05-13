@@ -26,6 +26,10 @@ class press_stapler(Base_Task):
                                     is_static=True)
 
         self.add_prohibit_area(self.stapler, padding=0.05)
+        
+        # Determine which arm to use based on stapler's position
+        arm_tag = ArmTag("left" if self.stapler.get_pose().p[0] < 0 else "right")
+        self.info["info"] = {"{A}": f"048_stapler/base{self.stapler_id}", "{a}": str(arm_tag)}
 
     def play_once(self):
         # Determine which arm to use based on stapler's position (left if negative x, right otherwise)

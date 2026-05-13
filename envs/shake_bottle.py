@@ -38,6 +38,13 @@ class shake_bottle(Base_Task):
         )
         self.bottle.set_mass(0.01)
         self.add_prohibit_area(self.bottle, padding=0.05)
+        
+        # Determine which arm to use based on bottle position
+        arm_tag = ArmTag("right" if self.bottle.get_pose().p[0] > 0 else "left")
+        self.info["info"] = {
+            "{A}": f"001_bottle/base{self.bottle_id}",
+            "{a}": str(arm_tag),
+        }
 
     def play_once(self):
         # Determine which arm to use based on bottle position

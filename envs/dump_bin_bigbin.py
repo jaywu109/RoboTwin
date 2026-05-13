@@ -64,6 +64,8 @@ class dump_bin_bigbin(Base_Task):
 
         self.add_prohibit_area(self.deskbin, padding=0.04)
         self.prohibited_area.append([-0.2, -0.2, 0.2, 0.2])
+        self.info["info"] = {"{A}": f"063_tabletrashbin/base{self.deskbin_id}"}
+        
         # Define target pose for placing
         self.middle_pose = [0, -0.1, 0.741 + self.table_z_bias, 1, 0, 0, 0]
         # Define movement actions for shaking the deskbin

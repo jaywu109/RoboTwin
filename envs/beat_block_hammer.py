@@ -52,6 +52,10 @@ class beat_block_hammer(Base_Task):
             block_pose.p[0] + 0.05,
             block_pose.p[1] + 0.05,
         ])
+        
+        # Determine which arm to use based on block position
+        arm_tag = ArmTag("left" if block_pose.p[0] < 0 else "right")
+        self.info["info"] = {"{A}": "020_hammer/base0", "{a}": str(arm_tag)}
 
     def play_once(self):
         # Get the position of the block's functional point

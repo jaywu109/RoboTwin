@@ -58,6 +58,10 @@ class place_shoe(Base_Task):
 
         self.prohibited_area.append([-0.2, -0.15, 0.2, -0.01])
         self.add_prohibit_area(self.shoe, padding=0.1)
+        
+        # Determine which arm to use based on shoe position
+        arm_tag = ArmTag("left" if shoes_pose.p[0] < 0 else "right")
+        self.info["info"] = {"{A}": f"041_shoe/base{self.shoe_id}", "{a}": str(arm_tag)}
 
     def play_once(self):
         shoe_pose = self.shoe.get_pose().p

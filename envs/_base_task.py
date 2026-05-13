@@ -1,5 +1,6 @@
 import os
 import re
+import yaml
 import sapien.core as sapien
 from sapien.render import clear_cache as sapien_clear_cache
 from sapien.utils.viewer import Viewer
@@ -60,6 +61,8 @@ class Base_Task(gym.Env):
         # random.seed(kwags.get('seed', 0))
 
         self.FRAME_IDX = 0
+        self.info = dict()
+        self.info["info"] = {}
         self.task_name = kwags.get("task_name")
         self.save_dir = kwags.get("save_path", "data")
         self.ep_num = kwags.get("now_ep_num", 0)
@@ -148,13 +151,11 @@ class Base_Task(gym.Env):
                     self.step_lim = 1000
 
         # info
-        self.info = dict()
         self.info["cluttered_table_info"] = self.record_cluttered_objects
         self.info["texture_info"] = {
             "wall_texture": self.wall_texture,
             "table_texture": self.table_texture,
         }
-        self.info["info"] = {}
 
         self.stage_success_tag = False
 
@@ -1482,7 +1483,10 @@ class Base_Task(gym.Env):
 
         eval_video_freq = 1  # fixed
         if (self.eval_video_path is not None and self.take_action_cnt % eval_video_freq == 0):
-            self.eval_video_ffmpeg.stdin.write(self.now_obs["observation"]["head_camera"]["rgb"].tobytes())
+            self._update_render()
+            self.cameras.update_picture()
+            rgb_frame = self.cameras.get_rgb()["head_camera"]["rgb"]
+            self.eval_video_ffmpeg.stdin.write(rgb_frame.tobytes())
 
         self.take_action_cnt += 1
         print(f"step: \033[92m{self.take_action_cnt} / {self.step_lim}\033[0m", end="\r")

@@ -33,6 +33,13 @@ class adjust_bottle(Base_Task):
         self.left_target_pose = [-0.25, -0.12, 0.95, 0, 1, 0, 0]
         self.right_target_pose = [0.25, -0.12, 0.95, 0, 1, 0, 0]
 
+        # Populate info immediately so it's available for fast evaluation
+        arm_tag = "right" if self.qpose_tag == 1 else "left"
+        self.info["info"] = {
+            "{A}": f"001_bottle/base{self.model_id}",
+            "{a}": arm_tag,
+        }
+
     def play_once(self):
         # Determine which arm to use based on qpose_tag (1 for right, else left)
         arm_tag = ArmTag("right" if self.qpose_tag == 1 else "left")
@@ -54,10 +61,6 @@ class adjust_bottle(Base_Task):
                 is_open=False,
             ))
 
-        self.info["info"] = {
-            "{A}": f"001_bottle/base{self.model_id}",
-            "{a}": str(arm_tag),
-        }
         return self.info
 
     def check_success(self):

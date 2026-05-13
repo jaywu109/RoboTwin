@@ -99,6 +99,14 @@ class stamp_seal(Base_Task):
         self.add_prohibit_area(self.seal, padding=0.1)
         self.add_prohibit_area(self.target, padding=0.1)
         self.target_pose = self.target.get_pose()
+        
+        # Determine which arm to use based on seal's position
+        arm_tag = ArmTag("right" if self.seal.get_pose().p[0] > 0 else "left")
+        self.info["info"] = {
+            "{A}": f"100_seal/base{self.seal_id}",
+            "{B}": f"{self.color_name}",
+            "{a}": str(arm_tag),
+        }
 
     def play_once(self):
         # Determine which arm to use based on seal's position (right if on positive x-axis, else left)
